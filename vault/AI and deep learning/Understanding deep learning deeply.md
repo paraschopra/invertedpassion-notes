@@ -1,0 +1,1 @@
+![[AI and deep learning/attachments/00015 - Understanding Deep Learning Deeply.pdf]]

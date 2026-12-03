@@ -1,0 +1,6 @@
+-   Communication for locked-in patients or severely parapelegic via ECoG
+-   Prosthetic movement or exoskeleton
+-   Optogenetics in retina
+-   Personalized brain stimulation
+-   ADHD (monitor brain activity using EEG for drowsiness/attention drifting away) and play a sound when focus goes away
+    -   Focus analytics
