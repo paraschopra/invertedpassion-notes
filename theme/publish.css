@@ -509,3 +509,4 @@ mjx-container[jax="CHTML"] { outline: none; }
   .markdown-preview-sizer { margin: 0 auto; }
   .external-link { background: none; padding-right: 0; }
 }
+.nav-view .tree-item-self:focus-visible, .checkbox-container:focus-visible, .site-header .clickable-icon:focus-visible { outline: 2px solid var(--accent-1); outline-offset: 2px; }

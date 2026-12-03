@@ -515,7 +515,7 @@ def render_nav(tree: dict, active: str | None, root: str, prefix: str = "") -> s
         open_ = bool(active and active.startswith(fpath + "/"))
         c = "" if open_ else " is-collapsed"
         out.append(
-            f'<div class="tree-item{c}"><div class="tree-item-self mod-collapsible is-clickable" data-path="{esc(fpath)}">'
+            f'<div class="tree-item{c}"><div class="tree-item-self mod-collapsible is-clickable" data-path="{esc(fpath)}" role="button" tabindex="0" aria-expanded="{"true" if open_ else "false"}">'
             f'<div class="tree-item-icon collapse-icon{c}">{ICON["chevron"]}</div>'
             f'<div class="tree-item-inner">{esc(name)}</div></div>'
             f'<div class="tree-item-children">{render_nav(sub, active, root, fpath + "/")}</div></div>'

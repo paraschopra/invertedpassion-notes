@@ -42,6 +42,8 @@
   try { openFolders = JSON.parse(store.get(OPEN_KEY, sessionStorage) || '{}') || {}; } catch (e) { openFolders = {}; }
   function setFolder(item, open) {
     item.classList.toggle('is-collapsed', !open);
+    var row = item.querySelector(':scope > .tree-item-self');
+    if (row) row.setAttribute('aria-expanded', open ? 'true' : 'false');
     var icon = item.querySelector(':scope > .tree-item-self .collapse-icon');
     if (icon) icon.classList.toggle('is-collapsed', !open);
   }
@@ -50,11 +52,15 @@
     var path = self.getAttribute('data-path');
     if (openFolders[path] === true) setFolder(item, true);
     if (openFolders[path] === false && !item.querySelector('.mod-active')) setFolder(item, false);
-    self.addEventListener('click', function () {
+    function flip() {
       var open = item.classList.contains('is-collapsed');
       setFolder(item, open);
       openFolders[path] = open;
       store.set(OPEN_KEY, JSON.stringify(openFolders), sessionStorage);
+    }
+    self.addEventListener('click', flip);
+    self.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
     });
   });
   document.querySelectorAll('.nav-view .tree-item-self:not(.mod-collapsible)').forEach(function (self) {
